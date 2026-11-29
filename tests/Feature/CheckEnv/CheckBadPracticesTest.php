@@ -32,7 +32,7 @@ class CheckBadPracticesTest extends TestCase
         copy(__DIR__.'/CheckEnvStubs/namespaced.stub', app_path('MyEnv2.php'));
         copy(__DIR__.'/CheckEnvStubs/config.stub', app_path('EnvConfig1.php'));
 
-        $this->artisan('check:bad_practices')->assertFailed()->run();
+        $this->artisan('check:config_cache')->assertFailed()->run();
 
         $writeln = Console::$instance->writeln;
         array_pop($writeln);
